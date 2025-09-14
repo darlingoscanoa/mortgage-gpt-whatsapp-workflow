@@ -1,0 +1,17 @@
+# Cloud Build configuration for production deployment
+# Replace these values with your Google Cloud configuration:
+# - PROJECT_ID: Your Google Cloud project ID (e.g., my-project-123)
+# - REPO_NAME: Your Artifact Registry repository name (e.g., my-app-repo)
+# - IMAGE_NAME: Your container image name (e.g., mortgage-assistant)
+
+steps:
+  # Build the Docker image using production Dockerfile
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['build', '-f', 'Dockerfile.prod', '-t', 'us-central1-docker.pkg.dev/PROJECT_ID/REPO_NAME/IMAGE_NAME:latest', '.']
+  
+  # Push the image to Google Artifact Registry
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['push', 'us-central1-docker.pkg.dev/PROJECT_ID/REPO_NAME/IMAGE_NAME:latest']
+
+# Example usage:
+# gcloud builds submit --config=cloudbuild.yaml
